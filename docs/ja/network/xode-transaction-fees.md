@@ -26,7 +26,9 @@ Gas \= Weight \= (refTime, proofSize) [Substrate ドキュメントのトラン�
 この手数料は、ストレージアイテムごとに設定された価格 DepositPerItem と、ストレージのバイトごとに設定された価格 DepositPerByte に基づいて計算されます。 
 
 ストレージ 1 バイトあたり：0.000001 XON  
-ストレージアイテム 1 つあたり：0.00004 XON
+ストレージアイテム 1 つあたり：0.2 XON
+
+これは ink! コントラクト（`pallet-contracts`）の価格です。Solidity コントラクト（`pallet-revive`）では、バイトあたりの価格は同じですが、コントラクトに新しいアイテムを保存するときの価格は 1 つあたり 0.002 XON です。詳しくは [EVM スマートコントラクト](/ja/smart-contract/evm-smart-contract)を参照してください。
 
 ### 計算方法
 
@@ -88,26 +90,26 @@ mod rent {
         #[ink(message)]
         pub fn add_mapping_entry(&mut self) {
             let caller = self.env().caller();
-            // Insert one item to storage. fee = 1 * PricePerItem (0.0004XON) =
-            // Value of the mapping is a u32, 4 bytes. fee = 4 * PricePerByte (0.00002XON) = 0.00008XON
-            // Total fee = 0.00408XON
+            // Insert one item to storage. fee = 1 * PricePerItem (0.2 XON) =
+            // Value of the mapping is a u32, 4 bytes. fee = 4 * PricePerByte (0.000001 XON) = 0.000004 XON
+            // Total fee = 0.200004 XON
             self.map.insert(caller, &1u32);
         }
         #[ink(message)]
         pub fn remove_mapping_entry(&mut self)  {
             let caller = self.env().caller();
             // Clears the value at key from storage.
-            // Remove one item from storage. fee = 1 * PricePerItem (0.0004XON) =
-            // Remove the value of the mapping u32, 4 bytes. fee = 4 * PricePerByte (0.00002XON) = 0.00008XON
-            // Total reserve repatriated by caller = 0.00408XON
+            // Remove one item from storage. fee = 1 * PricePerItem (0.2 XON) =
+            // Remove the value of the mapping u32, 4 bytes. fee = 4 * PricePerByte (0.000001 XON) = 0.000004 XON
+            // Total reserve repatriated by caller = 0.200004 XON
             self.map.remove(caller);
         }
         #[ink(message)]
         pub fn remove_entry_account_id(&mut self, who: AccountId)  {
             // Clears the value at key from storage.
-            // Remove one item from storage. fee = 1 * PricePerItem (0.0004XON) =
-            // Remove the value of the mapping u32, 4 bytes. fee = 4 * PricePerByte (0.00002XON) = 0.00008XON
-            // Total reserve repatriated by caller = 0.00408XON
+            // Remove one item from storage. fee = 1 * PricePerItem (0.2 XON) =
+            // Remove the value of the mapping u32, 4 bytes. fee = 4 * PricePerByte (0.000001 XON) = 0.000004 XON
+            // Total reserve repatriated by caller = 0.200004 XON
             self.map.remove(who);
         }
     }
@@ -118,21 +120,21 @@ mod rent {
 
 手数料（リザーブされる残高、つまりユーザーのフリー残高からコントラクトのリザーブ残高に移される残高）は次のとおりです：
 
-* ストレージにアイテムを 1 つ挿入します。fee \= 1 \* PricePerItem (0.0004XON)  
-* Mapping の値は u32 で 4 バイトです。fee \= 4 \* PricePerByte (0.00002XON) \= 0.00008XON  
-* 手数料の合計 \= 0.00408XON
+* ストレージにアイテムを 1 つ挿入します。fee \= 1 \* PricePerItem (0.2 XON)  
+* Mapping の値は u32 で 4 バイトです。fee \= 4 \* PricePerByte (0.000001 XON) \= 0.000004 XON  
+* 手数料の合計 \= 0.200004 XON
 
 ### remove\_mapping\_entry
 
 返還される残高（コントラクトアカウントのリザーブからユーザーアカウントに移される残高）は次のとおりです：
 
-* ストレージからアイテムを 1 つ削除します。fee \= 1 \* PricePerItem (0.0004XON)  
-* u32 の Mapping の値（4 バイト）を削除します。fee \= 4 \* PricePerByte (0.00002XON) \= 0.00008XON  
-* 呼び出し元に返還されるリザーブの合計 \= 0.00408XON
+* ストレージからアイテムを 1 つ削除します。fee \= 1 \* PricePerItem (0.2 XON)  
+* u32 の Mapping の値（4 バイト）を削除します。fee \= 4 \* PricePerByte (0.000001 XON) \= 0.000004 XON  
+* 呼び出し元に返還されるリザーブの合計 \= 0.200004 XON
 
 ### remove\_entry\_account\_id
 
-残高が返還されるのは呼び出し元です（最初に課金されたユーザーではありません。これは、アカウントのリザーブ残高から呼び出し元のフリー残高に移されるためです）。呼び出し元は 0.00408XON を受け取ります。
+残高が返還されるのは呼び出し元です（最初に課金されたユーザーではありません。これは、アカウントのリザーブ残高から呼び出し元のフリー残高に移されるためです）。呼び出し元は 0.200004 XON を受け取ります。
 
 ### flip\_bool & update\_32
 
