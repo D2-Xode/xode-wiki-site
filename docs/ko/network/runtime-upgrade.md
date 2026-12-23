@@ -11,7 +11,9 @@ XODE 런타임 업그레이드는 [xode-blockchain 릴리스 페이지](https://
 | `xode-node-aarch64` | ARM64(aarch64)용 노드 바이너리 |
 | `polkadot_raw_chain_spec.json` | Polkadot 기반 XODE의 체인스펙 |
 
-2026년 9월 기준 최신 릴리스는 [v0.1.2.14](https://github.com/D2-Xode/xode-blockchain/releases/tag/v0.1.2.14)이며, `spec_version`을 14로 올렸습니다. 체인에서 실행 중인 런타임을 확인하려면 XODE에 연결된 [Polkadot.js Apps](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fpolkadot-rpcnode.xode.net#/explorer)를 여세요. 왼쪽 위에 런타임 이름과 버전이 표시됩니다(예: `xode-runtime/14`).
+모든 릴리스에 네 파일이 모두 포함되는 것은 아닙니다. v0.1.2.16에는 런타임 WASM과 x86-64용 `xode-node`가 있고, 최신 ARM64 바이너리와 체인 스펙은 [v0.1.2.14](https://github.com/D2-Xode/xode-blockchain/releases/tag/v0.1.2.14)에 있습니다.
+
+2026년 12월 기준 최신 릴리스는 [v0.1.2.16](https://github.com/D2-Xode/xode-blockchain/releases/tag/v0.1.2.16)이며, `spec_version`을 16으로 올렸습니다. 체인에서 실행 중인 런타임을 확인하려면 XODE에 연결된 [Polkadot.js Apps](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fpolkadot-rpcnode.xode.net#/explorer)를 여세요. 왼쪽 위에 런타임 이름과 버전이 표시됩니다(예: `xode-runtime/16`).
 
 이 페이지의 나머지 부분에서는 로컬 테스트 네트워크에서 런타임 업그레이드를 시험해 보는 방법을 설명합니다.
 
@@ -22,7 +24,7 @@ XODE 런타임 업그레이드는 [xode-blockchain 릴리스 페이지](https://
 `x86_64`
 
 ```bash
-curl -L "https://github.com/D2-Xode/xode-blockchain/releases/download/v0.1.2.14/xode-node" -o xode-node
+curl -L "https://github.com/D2-Xode/xode-blockchain/releases/download/v0.1.2.16/xode-node" -o xode-node
 ```
 
 2. Zombienet을 사용하여 노드 실행  

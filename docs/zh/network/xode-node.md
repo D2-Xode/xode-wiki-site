@@ -2,7 +2,7 @@
 
 以下步骤用于在 Polkadot 中继链上运行 XODE（para ID 3417）节点。
 
-节点二进制文件和运行时升级发布在 [xode-blockchain 发布页面](https://github.com/D2-Xode/xode-blockchain/releases)。以下命令下载的是 v0.1.2.14；如需使用更新的版本，请将 `v0.1.2.14` 替换为对应的标签。
+节点二进制文件和运行时升级发布在 [xode-blockchain 发布页面](https://github.com/D2-Xode/xode-blockchain/releases)。以下 x86-64 二进制文件命令下载的是 v0.1.2.16。该版本不包含 ARM64 二进制文件和链规范，因此这两条命令使用包含它们的最新版本 v0.1.2.14。如需使用更新的版本，请先确认它包含哪些文件，再修改标签。
 
 ## 直接在主机上运行 XODE 节点
 
@@ -18,7 +18,7 @@
 ### x86-64
 
 ```bash
-curl -L "https://github.com/D2-Xode/xode-blockchain/releases/download/v0.1.2.14/xode-node" -o xode-node
+curl -L "https://github.com/D2-Xode/xode-blockchain/releases/download/v0.1.2.16/xode-node" -o xode-node
 ```
 
 ### Aarch64

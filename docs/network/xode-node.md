@@ -2,7 +2,7 @@
 
 These steps run a node for XODE on the Polkadot Relay Chain (para ID 3417).
 
-Node binaries and runtime upgrades are published on the [xode-blockchain releases page](https://github.com/D2-Xode/xode-blockchain/releases). The commands below download v0.1.2.14; for a newer release, replace `v0.1.2.14` with its tag.
+Node binaries and runtime upgrades are published on the [xode-blockchain releases page](https://github.com/D2-Xode/xode-blockchain/releases). The x86-64 binary command below downloads v0.1.2.16. That release ships no ARM64 binary or chain spec, so those two commands use v0.1.2.14, the latest release that includes them. For a newer release, check which files it includes before changing a tag.
 
 ## Running a XODE node directly in the host
 
@@ -18,7 +18,7 @@ STEP 1: Downloading the xode-node binary
 ### x86-64
 
 ```bash
-curl -L "https://github.com/D2-Xode/xode-blockchain/releases/download/v0.1.2.14/xode-node" -o xode-node
+curl -L "https://github.com/D2-Xode/xode-blockchain/releases/download/v0.1.2.16/xode-node" -o xode-node
 ```
 
 ### Aarch64

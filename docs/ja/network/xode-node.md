@@ -2,7 +2,7 @@
 
 この手順では、Polkadot リレーチェーン上の XODE（para ID 3417）のノードを実行します。
 
-ノードバイナリとランタイムアップグレードは [xode-blockchain のリリースページ](https://github.com/D2-Xode/xode-blockchain/releases) で公開されます。以下のコマンドは v0.1.2.14 をダウンロードします。より新しいリリースを使う場合は、`v0.1.2.14` をそのタグに置き換えてください。
+ノードバイナリとランタイムアップグレードは [xode-blockchain のリリースページ](https://github.com/D2-Xode/xode-blockchain/releases) で公開されます。以下の x86-64 バイナリのコマンドは v0.1.2.16 をダウンロードします。このリリースには ARM64 バイナリとチェーンスペックがないため、その 2 つのコマンドは、それらを含む最新のリリースである v0.1.2.14 を使います。より新しいリリースを使う場合は、タグを変える前に含まれるファイルを確認してください。
 
 ## ホスト上で XODE ノードを直接実行する
 
@@ -18,7 +18,7 @@ STEP 1：xode-node バイナリのダウンロード
 ### x86-64
 
 ```bash
-curl -L "https://github.com/D2-Xode/xode-blockchain/releases/download/v0.1.2.14/xode-node" -o xode-node
+curl -L "https://github.com/D2-Xode/xode-blockchain/releases/download/v0.1.2.16/xode-node" -o xode-node
 ```
 
 ### Aarch64
