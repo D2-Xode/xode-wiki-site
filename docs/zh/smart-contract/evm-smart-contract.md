@@ -25,7 +25,7 @@ XODE 运行时接受两种合约代码：
 | 货币符号 | `XON` |
 | 以太坊工具中显示的小数位数 | 18 |
 | Substrate RPC（主网） | `wss://polkadot-rpcnode.xode.net` |
-| 以太坊 RPC | 自行运行 `eth-rpc`（见下文） |
+| 以太坊 RPC（主网） | `https://eth-rpc.xode.net` |
 
 链 ID 与 XODE 的 para ID 相同，均为 3417。
 
@@ -35,7 +35,7 @@ XON 在 XODE 链上本身有 12 位小数，但以太坊工具默认使用 18 �
 
 ## 设置以太坊 RPC 适配器
 
-以太坊工具需要一个以太坊 RPC URL。本 wiki 目前尚未列出 XODE 的公共以太坊 RPC，因此以下步骤将在您自己的计算机上运行 `eth-rpc` 适配器。
+以太坊工具需要一个以太坊 RPC URL。在主网上，您可以直接使用公共 RPC `https://eth-rpc.xode.net`，无需安装任何软件。如果要连接本地节点进行开发，或不想依赖公共端点，请按以下步骤在您自己的计算机上运行 `eth-rpc` 适配器。
 
 第 1 步：安装或更新 Rust。`eth-rpc` 需要 Rust 1.91 或更高版本。
 
@@ -85,7 +85,7 @@ curl -X POST http://127.0.0.1:8545 \
 | 字段 | 值 |
 | --- | --- |
 | Network name | `Xode` |
-| RPC URL | `http://127.0.0.1:8545` |
+| RPC URL | `https://eth-rpc.xode.net`（自行运行 `eth-rpc` 时使用 `http://127.0.0.1:8545`） |
 | Chain ID | `3417` |
 | Currency symbol | `XON` |
 
@@ -140,6 +140,8 @@ module.exports = {
 }
 ```
 
+`http://127.0.0.1:8545` 是您自行运行的 `eth-rpc` 适配器的地址。如果要直接部署到主网而不运行适配器，请将 `url` 改为 `https://eth-rpc.xode.net`。部署到主网会消耗真实的 XON。
+
 然后使用 `--network xode` 进行部署，例如：
 
 ```bash
@@ -175,7 +177,7 @@ XODE 运行时在固定地址上包含一些内置合约。您的合约和工具
 0x3b9aca0400000000000000000000000001200000
 ```
 
-要在 MetaMask 中使用某种资产，请选择 Import tokens 并粘贴其 ERC-20 地址。
+要在 MetaMask 中使用某种资产，请选择 Import tokens 并粘贴其 ERC-20 地址。该预编译合约尚不支持 `name`、`symbol` 和 `decimals`，因此需要手动填写代币符号和小数位数。XAV 对应的值是 `XAV` 和 `12`。如需查询其他资产，请参阅[使用 JavaScript 读取 XODE 数据](/zh/smart-contract/read-xode-with-javascript)。
 
 来自 XODE `PoolAssets` 模块的流动性池代币也以相同方式工作，只是末尾为 `03200000` 而不是 `01200000`。
 
@@ -186,6 +188,14 @@ XODE 运行时在固定地址上包含一些内置合约。您的合约和工具
 ## 押金
 
 合约需要为其使用的链上存储付费。当您部署合约或合约存储数据时，会从付费账户中冻结一笔以 XON 计的押金。存储被释放时，押金将被退还。
+
+主网上的押金如下：
+
+* **部署新代码**：至少 0.6 XON，其中代码 0.4 XON，合约 0.2 XON。
+* **在合约中存储一个新值**：0.002 XON。
+* **存储的每个字节**：0.000001 XON。
+
+交易费另计。
 
 ## Solidity 还是 ink!？
 

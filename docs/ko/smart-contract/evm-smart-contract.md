@@ -25,7 +25,7 @@ XODE 런타임은 두 가지 종류의 컨트랙트 코드를 지원합니다.
 | 통화 기호 | `XON` |
 | 이더리움 도구에 표시되는 소수 자릿수 | 18 |
 | Substrate RPC (메인넷) | `wss://polkadot-rpcnode.xode.net` |
-| 이더리움 RPC | `eth-rpc`를 직접 실행 (아래 참조) |
+| 이더리움 RPC (메인넷) | `https://eth-rpc.xode.net` |
 
 체인 ID는 XODE의 para ID인 3417과 동일합니다.
 
@@ -35,7 +35,7 @@ XON은 XODE 자체에서는 소수 자릿수가 12이지만, 이더리움 도구
 
 ## 이더리움 RPC 어댑터 설정
 
-이더리움 도구에는 이더리움 RPC URL이 필요합니다. 이 위키에는 아직 XODE용 공개 RPC URL이 등록되어 있지 않으므로, 아래 단계에서는 `eth-rpc` 어댑터를 로컬 컴퓨터에서 실행합니다.
+이더리움 도구에는 이더리움 RPC URL이 필요합니다. 메인넷에서는 별도 설치 없이 공개 RPC인 `https://eth-rpc.xode.net`을 사용할 수 있습니다. 로컬 노드로 개발하거나 공개 엔드포인트에 의존하고 싶지 않다면, 아래 단계에 따라 `eth-rpc` 어댑터를 로컬 컴퓨터에서 실행하세요.
 
 STEP 1: Rust를 설치하거나 업데이트합니다. `eth-rpc`는 Rust 1.91 이상이 필요합니다.
 
@@ -85,7 +85,7 @@ curl -X POST http://127.0.0.1:8545 \
 | 항목 | 값 |
 | --- | --- |
 | Network name | `Xode` |
-| RPC URL | `http://127.0.0.1:8545` |
+| RPC URL | `https://eth-rpc.xode.net` (`eth-rpc`를 직접 실행하는 경우 `http://127.0.0.1:8545`) |
 | Chain ID | `3417` |
 | Currency symbol | `XON` |
 
@@ -140,6 +140,8 @@ module.exports = {
 }
 ```
 
+`http://127.0.0.1:8545`는 직접 실행하는 `eth-rpc` 어댑터의 주소입니다. 어댑터 없이 메인넷에 배포하려면 `url`을 `https://eth-rpc.xode.net`으로 바꾸세요. 메인넷에 배포하면 실제 XON이 사용됩니다.
+
 그런 다음 `--network xode` 옵션으로 배포합니다. 예를 들면 다음과 같습니다.
 
 ```bash
@@ -175,7 +177,7 @@ XAV와 같이 XODE `Assets` 모듈에서 생성된 모든 자산은 토큰 컨�
 0x3b9aca0400000000000000000000000001200000
 ```
 
-MetaMask에서 자산을 사용하려면 Import tokens를 선택하고 해당 ERC-20 주소를 붙여넣습니다.
+MetaMask에서 자산을 사용하려면 Import tokens를 선택하고 해당 ERC-20 주소를 붙여넣습니다. 프리컴파일은 아직 `name`, `symbol`, `decimals`를 지원하지 않으므로 심볼과 소수 자릿수는 직접 입력해야 합니다. XAV의 경우 `XAV`와 `12`입니다. 다른 자산의 값을 확인하는 방법은 [JavaScript로 XODE 데이터 읽기](/ko/smart-contract/read-xode-with-javascript)를 참조하세요.
 
 XODE `PoolAssets` 모듈의 유동성 풀 토큰도 같은 방식으로 동작하며, 끝부분이 `01200000` 대신 `03200000`입니다.
 
@@ -186,6 +188,14 @@ XODE `PoolAssets` 모듈의 유동성 풀 토큰도 같은 방식으로 동작�
 ## 예치금
 
 컨트랙트는 사용하는 온체인 스토리지에 대한 비용을 지불합니다. 컨트랙트를 배포하거나 컨트랙트가 데이터를 저장하면, 비용을 지불하는 계정에서 XON 예치금(deposit)이 보류됩니다. 스토리지가 해제되면 예치금은 반환됩니다.
+
+메인넷의 예치금은 다음과 같습니다.
+
+* **새 코드 배포**: 최소 0.6 XON(코드 0.4 XON, 컨트랙트 0.2 XON)
+* **컨트랙트에 새 값 저장**: 0.002 XON
+* **저장하는 바이트당**: 0.000001 XON
+
+트랜잭션 수수료는 별도입니다.
 
 ## Solidity와 ink! 중 무엇을 선택할까요?
 
