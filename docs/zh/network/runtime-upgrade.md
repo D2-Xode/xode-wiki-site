@@ -11,7 +11,9 @@ XODE 的运行时升级发布在 [xode-blockchain 发布页面](https://github.c
 | `xode-node-aarch64` | 适用于 ARM64（aarch64）的节点二进制文件 |
 | `polkadot_raw_chain_spec.json` | Polkadot 上 XODE 的链规范 |
 
-截至 2026 年 9 月，最新版本为 [v0.1.2.14](https://github.com/D2-Xode/xode-blockchain/releases/tag/v0.1.2.14)，它将 `spec_version` 提升到了 14。要查看链上正在运行的运行时，请打开连接到 XODE 的 [Polkadot.js Apps](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fpolkadot-rpcnode.xode.net#/explorer)：左上角会显示运行时名称和版本，例如 `xode-runtime/14`。
+并非每个版本都包含全部四个文件：v0.1.2.16 提供运行时 WASM 和 x86-64 的 `xode-node`，最新的 ARM64 二进制文件和链规范在 [v0.1.2.14](https://github.com/D2-Xode/xode-blockchain/releases/tag/v0.1.2.14) 中。
+
+截至 2026 年 12 月，最新版本为 [v0.1.2.16](https://github.com/D2-Xode/xode-blockchain/releases/tag/v0.1.2.16)，它将 `spec_version` 提升到了 16。要查看链上正在运行的运行时，请打开连接到 XODE 的 [Polkadot.js Apps](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fpolkadot-rpcnode.xode.net#/explorer)：左上角会显示运行时名称和版本，例如 `xode-runtime/16`。
 
 本页其余部分介绍如何在本地测试网络上试验运行时升级。
 
@@ -22,7 +24,7 @@ XODE 的运行时升级发布在 [xode-blockchain 发布页面](https://github.c
 `x86_64`
 
 ```bash
-curl -L "https://github.com/D2-Xode/xode-blockchain/releases/download/v0.1.2.14/xode-node" -o xode-node
+curl -L "https://github.com/D2-Xode/xode-blockchain/releases/download/v0.1.2.16/xode-node" -o xode-node
 ```
 
 2. 使用 Zombienet 运行节点  

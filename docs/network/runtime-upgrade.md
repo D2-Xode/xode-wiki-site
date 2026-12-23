@@ -11,7 +11,9 @@ XODE runtime upgrades are published on the [xode-blockchain releases page](https
 | `xode-node-aarch64` | Node binary for ARM64 (aarch64) |
 | `polkadot_raw_chain_spec.json` | Chain spec for XODE on Polkadot |
 
-As of September 2026 the latest release is [v0.1.2.14](https://github.com/D2-Xode/xode-blockchain/releases/tag/v0.1.2.14), which raised `spec_version` to 14. To see which runtime the chain is running, open [Polkadot.js Apps](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fpolkadot-rpcnode.xode.net#/explorer) connected to XODE: the runtime name and version show at the top left, for example `xode-runtime/14`.
+Not every release ships all four: v0.1.2.16 has the runtime WASM and the x86-64 `xode-node`, while the latest ARM64 binary and chain spec are in [v0.1.2.14](https://github.com/D2-Xode/xode-blockchain/releases/tag/v0.1.2.14).
+
+As of December 2026 the latest release is [v0.1.2.16](https://github.com/D2-Xode/xode-blockchain/releases/tag/v0.1.2.16), which raised `spec_version` to 16. To see which runtime the chain is running, open [Polkadot.js Apps](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fpolkadot-rpcnode.xode.net#/explorer) connected to XODE: the runtime name and version show at the top left, for example `xode-runtime/16`.
 
 The rest of this page shows how to try a runtime upgrade on a local test network.
 
@@ -22,7 +24,7 @@ The rest of this page shows how to try a runtime upgrade on a local test network
 `x86_64`
 
 ```bash
-curl -L "https://github.com/D2-Xode/xode-blockchain/releases/download/v0.1.2.14/xode-node" -o xode-node
+curl -L "https://github.com/D2-Xode/xode-blockchain/releases/download/v0.1.2.16/xode-node" -o xode-node
 ```
 
 2. Run the node using Zombienet  

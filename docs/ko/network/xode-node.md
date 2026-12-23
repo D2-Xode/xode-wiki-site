@@ -2,7 +2,7 @@
 
 Polkadot 릴레이 체인(para ID 3417)에서 XODE 노드를 실행하는 방법입니다.
 
-노드 바이너리와 런타임 업그레이드는 [xode-blockchain 릴리스 페이지](https://github.com/D2-Xode/xode-blockchain/releases)에 게시됩니다. 아래 명령은 v0.1.2.14를 다운로드합니다. 더 새로운 릴리스를 사용하려면 `v0.1.2.14`를 해당 태그로 바꾸세요.
+노드 바이너리와 런타임 업그레이드는 [xode-blockchain 릴리스 페이지](https://github.com/D2-Xode/xode-blockchain/releases)에 게시됩니다. 아래 x86-64 바이너리 명령은 v0.1.2.16을 다운로드합니다. 이 릴리스에는 ARM64 바이너리와 체인 스펙이 없으므로 해당 두 명령은 이 파일들이 포함된 최신 릴리스인 v0.1.2.14를 사용합니다. 더 새로운 릴리스를 사용하려면 태그를 바꾸기 전에 어떤 파일이 있는지 확인하세요.
 
 ## 호스트에서 직접 XODE 노드 실행하기
 
@@ -18,7 +18,7 @@ Polkadot 릴레이 체인(para ID 3417)에서 XODE 노드를 실행하는 방법
 ### x86-64
 
 ```bash
-curl -L "https://github.com/D2-Xode/xode-blockchain/releases/download/v0.1.2.14/xode-node" -o xode-node
+curl -L "https://github.com/D2-Xode/xode-blockchain/releases/download/v0.1.2.16/xode-node" -o xode-node
 ```
 
 ### Aarch64

@@ -11,7 +11,9 @@ XODE のランタイムアップグレードは [xode-blockchain のリリース
 | `xode-node-aarch64` | ARM64（aarch64）用のノードバイナリ |
 | `polkadot_raw_chain_spec.json` | Polkadot 上の XODE 用チェーンスペック |
 
-2026 年 9 月時点の最新リリースは [v0.1.2.14](https://github.com/D2-Xode/xode-blockchain/releases/tag/v0.1.2.14) で、`spec_version` を 14 に引き上げました。チェーンで実行中のランタイムを確認するには、XODE に接続した [Polkadot.js Apps](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fpolkadot-rpcnode.xode.net#/explorer) を開きます。左上にランタイム名とバージョンが表示されます（例：`xode-runtime/14`）。
+すべてのリリースに 4 つのファイルがそろっているわけではありません。v0.1.2.16 にはランタイム WASM と x86-64 版の `xode-node` があり、最新の ARM64 バイナリとチェーンスペックは [v0.1.2.14](https://github.com/D2-Xode/xode-blockchain/releases/tag/v0.1.2.14) にあります。
+
+2026 年 12 月時点の最新リリースは [v0.1.2.16](https://github.com/D2-Xode/xode-blockchain/releases/tag/v0.1.2.16) で、`spec_version` を 16 に引き上げました。チェーンで実行中のランタイムを確認するには、XODE に接続した [Polkadot.js Apps](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fpolkadot-rpcnode.xode.net#/explorer) を開きます。左上にランタイム名とバージョンが表示されます（例：`xode-runtime/16`）。
 
 このページの以降の部分では、ローカルのテストネットワークでランタイムアップグレードを試す方法を説明します。
 
@@ -22,7 +24,7 @@ XODE のランタイムアップグレードは [xode-blockchain のリリース
 `x86_64`
 
 ```bash
-curl -L "https://github.com/D2-Xode/xode-blockchain/releases/download/v0.1.2.14/xode-node" -o xode-node
+curl -L "https://github.com/D2-Xode/xode-blockchain/releases/download/v0.1.2.16/xode-node" -o xode-node
 ```
 
 2. Zombienet を使用してノードを実行します  
