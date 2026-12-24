@@ -26,7 +26,9 @@ Gas \= Weight \= (refTime, proofSize) [Substrate 文档中的交易权重](https
 该费用根据为每个存储项设定的价格 DepositPerItem，以及每个存储字节的价格 DepositPerByte 进行计算。 
 
 每个存储字节：0.000001 XON  
-每个存储项：0.00004 XON
+每个存储项：0.2 XON
+
+以上是 ink! 合约（`pallet-contracts`）的价格。Solidity 合约（`pallet-revive`）的每字节价格相同，但在合约中存储一个新项的价格为 0.002 XON。详情请参阅 [EVM 智能合约](/zh/smart-contract/evm-smart-contract)。
 
 ### 计算方式
 
@@ -88,26 +90,26 @@ mod rent {
         #[ink(message)]
         pub fn add_mapping_entry(&mut self) {
             let caller = self.env().caller();
-            // Insert one item to storage. fee = 1 * PricePerItem (0.0004XON) =
-            // Value of the mapping is a u32, 4 bytes. fee = 4 * PricePerByte (0.00002XON) = 0.00008XON
-            // Total fee = 0.00408XON
+            // Insert one item to storage. fee = 1 * PricePerItem (0.2 XON) =
+            // Value of the mapping is a u32, 4 bytes. fee = 4 * PricePerByte (0.000001 XON) = 0.000004 XON
+            // Total fee = 0.200004 XON
             self.map.insert(caller, &1u32);
         }
         #[ink(message)]
         pub fn remove_mapping_entry(&mut self)  {
             let caller = self.env().caller();
             // Clears the value at key from storage.
-            // Remove one item from storage. fee = 1 * PricePerItem (0.0004XON) =
-            // Remove the value of the mapping u32, 4 bytes. fee = 4 * PricePerByte (0.00002XON) = 0.00008XON
-            // Total reserve repatriated by caller = 0.00408XON
+            // Remove one item from storage. fee = 1 * PricePerItem (0.2 XON) =
+            // Remove the value of the mapping u32, 4 bytes. fee = 4 * PricePerByte (0.000001 XON) = 0.000004 XON
+            // Total reserve repatriated by caller = 0.200004 XON
             self.map.remove(caller);
         }
         #[ink(message)]
         pub fn remove_entry_account_id(&mut self, who: AccountId)  {
             // Clears the value at key from storage.
-            // Remove one item from storage. fee = 1 * PricePerItem (0.0004XON) =
-            // Remove the value of the mapping u32, 4 bytes. fee = 4 * PricePerByte (0.00002XON) = 0.00008XON
-            // Total reserve repatriated by caller = 0.00408XON
+            // Remove one item from storage. fee = 1 * PricePerItem (0.2 XON) =
+            // Remove the value of the mapping u32, 4 bytes. fee = 4 * PricePerByte (0.000001 XON) = 0.000004 XON
+            // Total reserve repatriated by caller = 0.200004 XON
             self.map.remove(who);
         }
     }
@@ -118,21 +120,21 @@ mod rent {
 
 费用（被预留的余额，即从用户可用余额转入合约预留余额的部分）为：
 
-* 向存储中插入一个条目。费用 \= 1 \* PricePerItem (0.0004XON)  
-* Mapping 的值为 u32，4 字节。费用 \= 4 \* PricePerByte (0.00002XON) \= 0.00008XON  
-* 总费用 \= 0.00408XON
+* 向存储中插入一个条目。费用 \= 1 \* PricePerItem (0.2 XON)  
+* Mapping 的值为 u32，4 字节。费用 \= 4 \* PricePerByte (0.000001 XON) \= 0.000004 XON  
+* 总费用 \= 0.200004 XON
 
 ### remove\_mapping\_entry
 
 返还的余额（从合约账户的预留余额转回用户账户的部分）为：
 
-* 从存储中删除一个条目。费用 \= 1 \* PricePerItem (0.0004XON)  
-* 删除 Mapping 中 u32 类型的值，4 字节。费用 \= 4 \* PricePerByte (0.00002XON) \= 0.00008XON  
-* 调用者获得的预留返还总额 \= 0.00408XON
+* 从存储中删除一个条目。费用 \= 1 \* PricePerItem (0.2 XON)  
+* 删除 Mapping 中 u32 类型的值，4 字节。费用 \= 4 \* PricePerByte (0.000001 XON) \= 0.000004 XON  
+* 调用者获得的预留返还总额 \= 0.200004 XON
 
 ### remove\_entry\_account\_id
 
-余额将返还给调用者（而不是最初被收费的用户，因为资金是从合约账户的预留余额转入调用者的可用余额）。调用者将获得 0.00408XON。
+余额将返还给调用者（而不是最初被收费的用户，因为资金是从合约账户的预留余额转入调用者的可用余额）。调用者将获得 0.200004 XON。
 
 ### flip\_bool & update\_32
 

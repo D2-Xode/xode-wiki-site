@@ -25,7 +25,7 @@ XODE ランタイムは、2 種類のコントラクトコードを受け付け�
 | 通貨シンボル | `XON` |
 | Ethereum ツールで表示される小数桁数 | 18 |
 | Substrate RPC（メインネット） | `wss://polkadot-rpcnode.xode.net` |
-| Ethereum RPC | `eth-rpc` を自分で実行します（下記参照） |
+| Ethereum RPC（メインネット） | `https://eth-rpc.xode.net` |
 
 チェーン ID は XODE のパラ ID と同じ 3417 です。
 
@@ -35,7 +35,7 @@ XON は XODE 上では小数点以下 12 桁ですが、Ethereum のツールは
 
 ## Ethereum RPC アダプターのセットアップ
 
-Ethereum のツールには Ethereum RPC の URL が必要です。この Wiki ではまだ XODE の公開 RPC を掲載していないため、以下の手順では `eth-rpc` アダプターを自分のコンピューター上で実行します。
+Ethereum のツールには Ethereum RPC の URL が必要です。メインネットでは、公開 RPC の `https://eth-rpc.xode.net` をインストール不要で利用できます。ローカルノードで開発する場合や、公開エンドポイントに依存したくない場合は、以下の手順で `eth-rpc` アダプターを自分のコンピューター上で実行してください。
 
 STEP 1：Rust をインストールまたは更新します。`eth-rpc` には Rust 1.91 以降が必要です。
 
@@ -85,7 +85,7 @@ curl -X POST http://127.0.0.1:8545 \
 | 項目 | 値 |
 | --- | --- |
 | Network name | `Xode` |
-| RPC URL | `http://127.0.0.1:8545` |
+| RPC URL | `https://eth-rpc.xode.net`（`eth-rpc` を自分で実行する場合は `http://127.0.0.1:8545`） |
 | Chain ID | `3417` |
 | Currency symbol | `XON` |
 
@@ -140,6 +140,8 @@ module.exports = {
 }
 ```
 
+`http://127.0.0.1:8545` は、自分で実行している `eth-rpc` アダプターの URL です。アダプターを使わずにメインネットへデプロイする場合は、`url` を `https://eth-rpc.xode.net` に変更してください。メインネットへのデプロイでは、実際の XON を消費します。
+
 その後、`--network xode` を指定してデプロイします。例：
 
 ```bash
@@ -175,7 +177,7 @@ XAV など、XODE の `Assets` モジュールで作成されたすべてのア�
 0x3b9aca0400000000000000000000000001200000
 ```
 
-MetaMask でアセットを使用するには、Import tokens を選択し、その ERC-20 アドレスを貼り付けます。
+MetaMask でアセットを使用するには、Import tokens を選択し、その ERC-20 アドレスを貼り付けます。プリコンパイルはまだ `name`、`symbol`、`decimals` に対応していないため、シンボルと小数点以下の桁数は手動で入力してください。XAV の場合は `XAV` と `12` です。ほかのアセットの値を調べる方法は、[JavaScript で XODE のデータを読み取る](/ja/smart-contract/read-xode-with-javascript)を参照してください。
 
 XODE の `PoolAssets` モジュールの流動性プールトークンも同様に使用できます。ただし、末尾は `01200000` ではなく `03200000` になります。
 
@@ -186,6 +188,14 @@ XODE の `PoolAssets` モジュールの流動性プールトークンも同様�
 ## デポジット
 
 コントラクトは、使用するオンチェーンストレージの費用を支払います。コントラクトをデプロイしたり、コントラクトがデータを保存したりすると、支払いを行うアカウントから XON のデポジットが保留されます。デポジットはストレージが解放されると返却されます。
+
+メインネットのデポジットは次のとおりです。
+
+* **新しいコードのデプロイ**：0.6 XON 以上（コードに 0.4 XON、コントラクトに 0.2 XON）
+* **コントラクトへの新しい値の保存**：0.002 XON
+* **保存する 1 バイトごと**：0.000001 XON
+
+トランザクション手数料は別途かかります。
 
 ## Solidity と ink! のどちらを選ぶか
 

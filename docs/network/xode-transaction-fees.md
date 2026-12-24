@@ -26,7 +26,9 @@ Users will be charged for every byte stored on-chain and the call will transfer 
 This fee is calculated with the price set for each storage item DepositPerItem, and for each byte of storage DepositPerByte. 
 
 Per Storage Byte: 0.000001 XON  
-Per Storage Item: 0.00004 XON
+Per Storage Item: 0.2 XON
+
+These are the prices for ink! contracts (`pallet-contracts`). In Solidity contracts (`pallet-revive`), the price per byte is the same, but storing a new item in a contract costs 0.002 XON. See [EVM Smart Contract](/smart-contract/evm-smart-contract).
 
 ### Calculation
 
@@ -88,26 +90,26 @@ mod rent {
         #[ink(message)]
         pub fn add_mapping_entry(&mut self) {
             let caller = self.env().caller();
-            // Insert one item to storage. fee = 1 * PricePerItem (0.0004XON) =
-            // Value of the mapping is a u32, 4 bytes. fee = 4 * PricePerByte (0.00002XON) = 0.00008XON
-            // Total fee = 0.00408XON
+            // Insert one item to storage. fee = 1 * PricePerItem (0.2 XON) =
+            // Value of the mapping is a u32, 4 bytes. fee = 4 * PricePerByte (0.000001 XON) = 0.000004 XON
+            // Total fee = 0.200004 XON
             self.map.insert(caller, &1u32);
         }
         #[ink(message)]
         pub fn remove_mapping_entry(&mut self)  {
             let caller = self.env().caller();
             // Clears the value at key from storage.
-            // Remove one item from storage. fee = 1 * PricePerItem (0.0004XON) =
-            // Remove the value of the mapping u32, 4 bytes. fee = 4 * PricePerByte (0.00002XON) = 0.00008XON
-            // Total reserve repatriated by caller = 0.00408XON
+            // Remove one item from storage. fee = 1 * PricePerItem (0.2 XON) =
+            // Remove the value of the mapping u32, 4 bytes. fee = 4 * PricePerByte (0.000001 XON) = 0.000004 XON
+            // Total reserve repatriated by caller = 0.200004 XON
             self.map.remove(caller);
         }
         #[ink(message)]
         pub fn remove_entry_account_id(&mut self, who: AccountId)  {
             // Clears the value at key from storage.
-            // Remove one item from storage. fee = 1 * PricePerItem (0.0004XON) =
-            // Remove the value of the mapping u32, 4 bytes. fee = 4 * PricePerByte (0.00002XON) = 0.00008XON
-            // Total reserve repatriated by caller = 0.00408XON
+            // Remove one item from storage. fee = 1 * PricePerItem (0.2 XON) =
+            // Remove the value of the mapping u32, 4 bytes. fee = 4 * PricePerByte (0.000001 XON) = 0.000004 XON
+            // Total reserve repatriated by caller = 0.200004 XON
             self.map.remove(who);
         }
     }
@@ -118,21 +120,21 @@ mod rent {
 
 The fee (balance that is reserved (moved from free user balance to contract reserved balance)) will be:
 
-* Insert one item to storage. fee \= 1 \* PricePerItem (0.0004XON)  
-* Value of the mapping is u32, 4 bytes. fee \= 4 \* PricePerByte (0.00002XON) \= 0.00008XON  
-* Total fee \= 0.00408XON
+* Insert one item to storage. fee \= 1 \* PricePerItem (0.2 XON)  
+* Value of the mapping is u32, 4 bytes. fee \= 4 \* PricePerByte (0.000001 XON) \= 0.000004 XON  
+* Total fee \= 0.200004 XON
 
 ### remove\_mapping\_entry
 
 The balance repatriated (balance that is moved from the reserve of the contract account to the user account) will be:
 
-* Remove one item from storage. fee \= 1 \* PricePerItem (0.0004XON)  
-* Remove the value of the mapping u32, 4 bytes. fee \= 4 \* PricePerByte (0.00002XON) \= 0.00008XON  
-* Total reserve repatriated by caller \= 0.00408XON
+* Remove one item from storage. fee \= 1 \* PricePerItem (0.2 XON)  
+* Remove the value of the mapping u32, 4 bytes. fee \= 4 \* PricePerByte (0.000001 XON) \= 0.000004 XON  
+* Total reserve repatriated by caller \= 0.200004 XON
 
 ### remove\_entry\_account\_id
 
-The caller will get the balance repatriated (and not the user that was first charged for, because it is transferred from account reserved balance to free balance of caller). the caller will get the 0.00408XON.
+The caller will get the balance repatriated (and not the user that was first charged for, because it is transferred from account reserved balance to free balance of caller). the caller will get the 0.200004 XON.
 
 ### flip\_bool & update\_32
 

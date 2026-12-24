@@ -26,7 +26,9 @@ Gas \= Weight \= (refTime, proofSize) [Substrate 문서의 트랜잭션 가중�
 이 수수료는 각 스토리지 항목에 대해 설정된 가격 DepositPerItem과 스토리지의 각 바이트에 대해 설정된 가격 DepositPerByte로 계산됩니다. 
 
 스토리지 바이트당: 0.000001 XON  
-스토리지 항목당: 0.00004 XON
+스토리지 항목당: 0.2 XON
+
+이 가격은 ink! 컨트랙트(`pallet-contracts`)에 적용됩니다. Solidity 컨트랙트(`pallet-revive`)는 바이트당 가격은 같지만 컨트랙트에 새 항목을 저장할 때의 가격은 항목당 0.002 XON입니다. 자세한 내용은 [EVM 스마트 컨트랙트](/ko/smart-contract/evm-smart-contract)를 참조하세요.
 
 ### 계산
 
@@ -88,26 +90,26 @@ mod rent {
         #[ink(message)]
         pub fn add_mapping_entry(&mut self) {
             let caller = self.env().caller();
-            // Insert one item to storage. fee = 1 * PricePerItem (0.0004XON) =
-            // Value of the mapping is a u32, 4 bytes. fee = 4 * PricePerByte (0.00002XON) = 0.00008XON
-            // Total fee = 0.00408XON
+            // Insert one item to storage. fee = 1 * PricePerItem (0.2 XON) =
+            // Value of the mapping is a u32, 4 bytes. fee = 4 * PricePerByte (0.000001 XON) = 0.000004 XON
+            // Total fee = 0.200004 XON
             self.map.insert(caller, &1u32);
         }
         #[ink(message)]
         pub fn remove_mapping_entry(&mut self)  {
             let caller = self.env().caller();
             // Clears the value at key from storage.
-            // Remove one item from storage. fee = 1 * PricePerItem (0.0004XON) =
-            // Remove the value of the mapping u32, 4 bytes. fee = 4 * PricePerByte (0.00002XON) = 0.00008XON
-            // Total reserve repatriated by caller = 0.00408XON
+            // Remove one item from storage. fee = 1 * PricePerItem (0.2 XON) =
+            // Remove the value of the mapping u32, 4 bytes. fee = 4 * PricePerByte (0.000001 XON) = 0.000004 XON
+            // Total reserve repatriated by caller = 0.200004 XON
             self.map.remove(caller);
         }
         #[ink(message)]
         pub fn remove_entry_account_id(&mut self, who: AccountId)  {
             // Clears the value at key from storage.
-            // Remove one item from storage. fee = 1 * PricePerItem (0.0004XON) =
-            // Remove the value of the mapping u32, 4 bytes. fee = 4 * PricePerByte (0.00002XON) = 0.00008XON
-            // Total reserve repatriated by caller = 0.00408XON
+            // Remove one item from storage. fee = 1 * PricePerItem (0.2 XON) =
+            // Remove the value of the mapping u32, 4 bytes. fee = 4 * PricePerByte (0.000001 XON) = 0.000004 XON
+            // Total reserve repatriated by caller = 0.200004 XON
             self.map.remove(who);
         }
     }
@@ -118,21 +120,21 @@ mod rent {
 
 수수료(예약되는 잔액, 즉 사용자의 가용 잔액에서 컨트랙트의 예약 잔액으로 이동하는 잔액)는 다음과 같습니다:
 
-* 스토리지에 항목 하나 삽입. 수수료 \= 1 \* PricePerItem (0.0004XON)  
-* Mapping의 값은 u32, 4바이트. 수수료 \= 4 \* PricePerByte (0.00002XON) \= 0.00008XON  
-* 총 수수료 \= 0.00408XON
+* 스토리지에 항목 하나 삽입. 수수료 \= 1 \* PricePerItem (0.2 XON)  
+* Mapping의 값은 u32, 4바이트. 수수료 \= 4 \* PricePerByte (0.000001 XON) \= 0.000004 XON  
+* 총 수수료 \= 0.200004 XON
 
 ### remove\_mapping\_entry
 
 반환되는 잔액(컨트랙트 계정의 예약 잔액에서 사용자 계정으로 이동하는 잔액)은 다음과 같습니다:
 
-* 스토리지에서 항목 하나 제거. 수수료 \= 1 \* PricePerItem (0.0004XON)  
-* Mapping의 u32 값(4바이트) 제거. 수수료 \= 4 \* PricePerByte (0.00002XON) \= 0.00008XON  
-* 호출자에게 반환되는 총 예약금 \= 0.00408XON
+* 스토리지에서 항목 하나 제거. 수수료 \= 1 \* PricePerItem (0.2 XON)  
+* Mapping의 u32 값(4바이트) 제거. 수수료 \= 4 \* PricePerByte (0.000001 XON) \= 0.000004 XON  
+* 호출자에게 반환되는 총 예약금 \= 0.200004 XON
 
 ### remove\_entry\_account\_id
 
-잔액은 호출자에게 반환됩니다(계정의 예약 잔액에서 호출자의 가용 잔액으로 이전되므로, 처음 요금이 부과된 사용자가 아닌 호출자가 받습니다). 호출자는 0.00408XON을 받게 됩니다.
+잔액은 호출자에게 반환됩니다(계정의 예약 잔액에서 호출자의 가용 잔액으로 이전되므로, 처음 요금이 부과된 사용자가 아닌 호출자가 받습니다). 호출자는 0.200004 XON을 받게 됩니다.
 
 ### flip\_bool & update\_32
 

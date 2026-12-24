@@ -25,7 +25,7 @@ The XODE runtime accepts two kinds of contract code:
 | Currency symbol | `XON` |
 | Decimals shown in Ethereum tools | 18 |
 | Substrate RPC (mainnet) | `wss://polkadot-rpcnode.xode.net` |
-| Ethereum RPC | Run `eth-rpc` yourself (see below) |
+| Ethereum RPC (mainnet) | `https://eth-rpc.xode.net` |
 
 The chain ID is the same as XODE's para ID, 3417.
 
@@ -35,7 +35,7 @@ XON has 12 decimals on XODE itself, but Ethereum tools expect 18. `pallet-revive
 
 ## Set up the Ethereum RPC adapter
 
-Ethereum tools need an Ethereum RPC URL. This wiki doesn't list a public one for XODE yet, so these steps run the `eth-rpc` adapter on your own computer.
+Ethereum tools need an Ethereum RPC URL. For mainnet, you can use the public one, `https://eth-rpc.xode.net`, with nothing to install. To develop against a local node, or to avoid relying on a public endpoint, follow these steps to run the `eth-rpc` adapter on your own computer.
 
 STEP 1: Install or update Rust. `eth-rpc` needs Rust 1.91 or later.
 
@@ -85,7 +85,7 @@ curl -X POST http://127.0.0.1:8545 \
 | Field | Value |
 | --- | --- |
 | Network name | `Xode` |
-| RPC URL | `http://127.0.0.1:8545` |
+| RPC URL | `https://eth-rpc.xode.net` (or `http://127.0.0.1:8545` if you run `eth-rpc` yourself) |
 | Chain ID | `3417` |
 | Currency symbol | `XON` |
 
@@ -140,6 +140,8 @@ module.exports = {
 }
 ```
 
+`http://127.0.0.1:8545` is an `eth-rpc` adapter that you run yourself. To deploy to mainnet without one, change `url` to `https://eth-rpc.xode.net`. Deploying to mainnet uses real XON.
+
 Then deploy with `--network xode`, for example:
 
 ```bash
@@ -175,7 +177,7 @@ For example, XAV has asset ID `1000000004`, which is `3b9aca04` in hex, so its E
 0x3b9aca0400000000000000000000000001200000
 ```
 
-To use an asset in MetaMask, choose Import tokens and paste its ERC-20 address.
+To use an asset in MetaMask, choose Import tokens and paste its ERC-20 address. The precompile doesn't support `name`, `symbol` or `decimals` yet, so enter the symbol and decimals yourself. For XAV, they are `XAV` and `12`. To look them up for another asset, see [Read XODE with JavaScript](/smart-contract/read-xode-with-javascript).
 
 Liquidity pool tokens from the XODE `PoolAssets` module work the same way, with `03200000` at the end instead of `01200000`.
 
@@ -186,6 +188,14 @@ An XCM precompile at `0x00000000000000000000000000000000000a0000` lets contracts
 ## Deposits
 
 Contracts pay for the on-chain storage they use. When you deploy a contract or it stores data, a deposit in XON is held from the account that pays. The deposit is returned when the storage is freed.
+
+On mainnet, the deposits are:
+
+* **Deploying new code**: at least 0.6 XON, made up of 0.4 XON for the code and 0.2 XON for the contract.
+* **Storing a new value in a contract**: 0.002 XON.
+* **Every byte stored**: 0.000001 XON.
+
+Transaction fees are separate.
 
 ## Solidity or ink!?
 
