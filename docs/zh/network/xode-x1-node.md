@@ -127,6 +127,23 @@ STEP 11：等待 30 秒后检查服务是否正在运行
 journalctl -f -u xode-solochain
 ```
 
+### 检查本地同步进度 {#check-sync}
+
+按 `Ctrl+C` 退出日志查看，服务仍会运行。在节点主机上查询 `--rpc-port` 指定的本地端口（上例为 9944）。以下调用仅读取节点状态。
+
+```bash
+for method in system_chain system_health system_syncState; do
+  curl -sS --max-time 5 -H 'Content-Type: application/json' \
+    --data "$(printf '{"jsonrpc":"2.0","id":1,"method":"%s","params":[]}' "$method")" \
+    http://127.0.0.1:9944
+  printf '\n'
+done
+```
+
+- 把 `system_chain` 的结果与上面的公共端点对照。它们目前返回 `X1`。
+- 如果 `system_health` 中的 `peers` 为零，请检查服务日志和网络连接。节点没有对等节点时，即使高度落后也可能返回 `isSyncing: false`。
+- 几秒后再次执行检查。观察 `system_syncState` 的 `currentBlock` 是否追上 `highestBlock`，并与公共端点的最新区块高度一起增长。若调用报错或字段缺失，先排查原因再继续。
+
 ## 运行 XODE X1 验证人
 
 验证人负责出块并对区块进行最终确认。与上面的节点相比，它增加了三项：固定的节点密钥、`--validator` 参数，以及在链上注册的会话密钥。每个会话（1 小时）中，按绑定金额加委托质押排名最高的候选人成为验证人。
@@ -231,7 +248,7 @@ STEP 11：等待 30 秒后检查服务是否正在运行
 journalctl -f -u xode-solochain
 ```
 
-进入下一步之前，请等待节点同步完成。
+生成会话密钥前，请先[检查本地同步进度](#check-sync)，等待同步完成。
 
 STEP 12：生成会话密钥
 

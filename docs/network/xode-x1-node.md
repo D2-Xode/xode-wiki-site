@@ -127,6 +127,23 @@ STEP 11: Wait for 30 seconds and check if the service is running
 journalctl -f -u xode-solochain
 ```
 
+### Check local sync progress {#check-sync}
+
+Press `Ctrl+C` to leave the log view. The service keeps running. On the node host, query the local RPC port set by `--rpc-port` (9944 above). These calls only read node state.
+
+```bash
+for method in system_chain system_health system_syncState; do
+  curl -sS --max-time 5 -H 'Content-Type: application/json' \
+    --data "$(printf '{"jsonrpc":"2.0","id":1,"method":"%s","params":[]}' "$method")" \
+    http://127.0.0.1:9944
+  printf '\n'
+done
+```
+
+- Check `system_chain` against the public endpoints above. They currently report `X1`.
+- If `system_health` shows zero `peers`, check the service logs and network connectivity. A node without peers can report `isSyncing: false` while behind.
+- Run the checks again after a few seconds. In `system_syncState`, look for `currentBlock` to catch up to `highestBlock` and keep advancing with the public chain tip. If a call returns an error or a field is missing, resolve that before proceeding.
+
 ## Running a XODE X1 validator
 
 A validator authors and finalizes blocks. Compared with the node above, it has three additions: a fixed node key, the `--validator` flag, and session keys registered on-chain. Each session (1 hour), the candidates ranked highest by bond plus delegated stake become the validators.
@@ -231,7 +248,7 @@ STEP 11: Wait for 30 seconds and check if the service is running
 journalctl -f -u xode-solochain
 ```
 
-Wait until the node has finished syncing before the next step.
+[Check local sync progress](#check-sync) and wait for the node to finish syncing before generating session keys.
 
 STEP 12: Generate session keys
 

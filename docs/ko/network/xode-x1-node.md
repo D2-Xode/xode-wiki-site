@@ -127,6 +127,23 @@ STEP 11: 30초 기다린 후 서비스가 실행 중인지 확인
 journalctl -f -u xode-solochain
 ```
 
+### 로컬 노드의 동기화 상태 확인 {#check-sync}
+
+`Ctrl+C`를 눌러 로그 보기를 종료해도 서비스는 계속 실행됩니다. 노드가 실행 중인 호스트에서 `--rpc-port`로 지정한 로컬 포트(위 예시에서는 9944)를 조회합니다. 다음 호출은 노드 상태를 읽기만 합니다.
+
+```bash
+for method in system_chain system_health system_syncState; do
+  curl -sS --max-time 5 -H 'Content-Type: application/json' \
+    --data "$(printf '{"jsonrpc":"2.0","id":1,"method":"%s","params":[]}' "$method")" \
+    http://127.0.0.1:9944
+  printf '\n'
+done
+```
+
+- `system_chain`의 결과를 위의 공개 엔드포인트와 비교하세요. 현재 공개 엔드포인트는 `X1`을 반환합니다.
+- `system_health`의 `peers`가 0이면 서비스 로그와 네트워크 연결을 확인하세요. 피어가 없으면 노드가 뒤처져 있어도 `isSyncing: false`가 반환될 수 있습니다.
+- 몇 초 후 다시 실행하세요. `system_syncState`의 `currentBlock`이 `highestBlock`을 따라잡고 공개 엔드포인트의 최신 블록 높이와 함께 증가하는지 확인하세요. 오류가 발생하거나 필드가 누락되면 원인을 확인한 후 다음 단계로 진행하세요.
+
 ## XODE X1 검증자 실행하기
 
 검증자는 블록을 생성하고 최종 확정합니다. 위의 노드와 비교해 고정된 노드 키, `--validator` 플래그, 그리고 온체인에 등록한 세션 키 세 가지가 추가됩니다. 매 세션(1시간)마다 본드와 위임된 스테이크의 합이 가장 높은 후보들이 검증자가 됩니다.
@@ -231,7 +248,7 @@ STEP 11: 30초 기다린 후 서비스가 실행 중인지 확인
 journalctl -f -u xode-solochain
 ```
 
-다음 단계로 넘어가기 전에 노드 동기화가 끝날 때까지 기다리세요.
+세션 키를 생성하기 전에 [로컬 노드의 동기화 상태를 확인](#check-sync)하고 동기화가 완료될 때까지 기다리세요.
 
 STEP 12: 세션 키 생성
 
