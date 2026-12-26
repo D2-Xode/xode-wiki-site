@@ -24,6 +24,8 @@ XODE X1 を利用するために自分でノードを運用する必要はあり
 
 Polkadot-JS Apps で開く: [solochain.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fsolochain.xode.net#/explorer) · [x1rpc.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fx1rpc.xode.net#/explorer) · [x1rpc2.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fx1rpc2.xode.net#/explorer)
 
+サーバーを用意する前に、[Python で X1 の確定済みブロックを読む](/ja/network/read-x1-block)手順で公開エンドポイントを試せます。
+
 ## ホスト上で XODE X1 ノードを直接実行する
 
 最小 AWS インスタンスタイプ：t2.medium

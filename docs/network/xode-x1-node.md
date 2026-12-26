@@ -24,6 +24,8 @@ You don't need your own node to use XODE X1. These public endpoints accept WebSo
 
 Open any of them in Polkadot-JS Apps: [solochain.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fsolochain.xode.net#/explorer) · [x1rpc.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fx1rpc.xode.net#/explorer) · [x1rpc2.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fx1rpc2.xode.net#/explorer).
 
+Try the endpoints before installing anything on a server. [Read a finalized X1 block with Python](/network/read-x1-block).
+
 ## Running a XODE X1 node directly in the host
 
 Minimum AWS Instance type: t2.medium
