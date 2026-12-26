@@ -24,6 +24,8 @@
 
 在 Polkadot-JS Apps 中打开：[solochain.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fsolochain.xode.net#/explorer) · [x1rpc.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fx1rpc.xode.net#/explorer) · [x1rpc2.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fx1rpc2.xode.net#/explorer)
 
+想先试试公共端点？可以[用 Python 读取 X1 已最终确认的区块](/zh/network/read-x1-block)，无需搭建节点。
+
 ## 在主机上直接运行 XODE X1 节点
 
 最低 AWS 实例类型：t2.medium
