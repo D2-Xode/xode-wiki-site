@@ -231,7 +231,23 @@ STEP 11: Wait for 30 seconds and check if the service is running
 journalctl -f -u xode-solochain
 ```
 
-Wait until the node has finished syncing before the next step.
+Press `Ctrl+C` to stop following the log. The service keeps running. Before step 12, check sync progress on the validator machine. A public RPC endpoint would report the status of a different node.
+
+```bash
+curl -sS --max-time 10 -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"system_health","params":[]}' \
+  http://127.0.0.1:9944
+
+curl -sS --max-time 10 -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"system_syncState","params":[]}' \
+  http://127.0.0.1:9944
+```
+
+Run both commands again after 30 seconds. Read the `result` of each response.
+
+- If `peers` stays at `0`, check the service log for connection errors. An isolated node can report `isSyncing: false`.
+- If `isSyncing` is `true` or `currentBlock` is far behind `highestBlock`, wait and check again. A shrinking gap means the node is catching up.
+- Look for connected peers, `isSyncing: false` and a `currentBlock` that advances close to `highestBlock`. A small gap is normal as new blocks arrive.
 
 STEP 12: Generate session keys
 

@@ -231,7 +231,23 @@ STEP 11: 30초 기다린 후 서비스가 실행 중인지 확인
 journalctl -f -u xode-solochain
 ```
 
-다음 단계로 넘어가기 전에 노드 동기화가 끝날 때까지 기다리세요.
+`Ctrl+C`를 눌러 로그 보기를 종료하세요. 서비스는 계속 실행됩니다. 12단계로 넘어가기 전에 검증자 머신에서 동기화 상태를 확인하세요. 공개 RPC 엔드포인트에 요청하면 다른 노드의 상태가 표시됩니다.
+
+```bash
+curl -sS --max-time 10 -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"system_health","params":[]}' \
+  http://127.0.0.1:9944
+
+curl -sS --max-time 10 -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"system_syncState","params":[]}' \
+  http://127.0.0.1:9944
+```
+
+30초 후 두 명령을 다시 실행하고 각 응답의 `result`를 확인하세요.
+
+- `peers`가 계속 `0`이면 서비스 로그에서 연결 오류를 확인하세요. 고립된 노드에서도 `isSyncing: false`가 표시될 수 있습니다.
+- `isSyncing`이 `true`이거나 `currentBlock`이 `highestBlock`보다 크게 뒤처져 있으면 잠시 기다렸다가 다시 확인하세요. 차이가 줄어들면 노드가 최신 블록을 따라잡고 있는 것입니다.
+- 피어가 연결되어 있고 `isSyncing: false`가 표시되며 `currentBlock`이 `highestBlock`에 가까운 값을 유지하면서 증가하는지 확인하세요. 새 블록이 도착하므로 약간의 차이는 정상입니다.
 
 STEP 12: 세션 키 생성
 

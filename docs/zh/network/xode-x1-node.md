@@ -231,7 +231,23 @@ STEP 11：等待 30 秒后检查服务是否正在运行
 journalctl -f -u xode-solochain
 ```
 
-进入下一步之前，请等待节点同步完成。
+按 `Ctrl+C` 退出日志跟踪。服务会继续运行。进入第 12 步之前，请在验证人机器上检查同步进度。如果使用公共 RPC 端点，看到的会是其他节点的状态。
+
+```bash
+curl -sS --max-time 10 -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"system_health","params":[]}' \
+  http://127.0.0.1:9944
+
+curl -sS --max-time 10 -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"system_syncState","params":[]}' \
+  http://127.0.0.1:9944
+```
+
+30 秒后再次运行这两条命令，查看每个响应中的 `result`。
+
+- 如果 `peers` 一直为 `0`，请检查服务日志中是否有连接错误。即使节点没有连接到任何对等节点，也可能显示 `isSyncing: false`。
+- 如果 `isSyncing` 为 `true`，或者 `currentBlock` 远低于 `highestBlock`，请稍后再检查。差距缩小说明节点正在追赶最新区块。
+- 请确认节点已连接到对等节点，`isSyncing: false`，并且 `currentBlock` 持续增长且接近 `highestBlock`。由于新区块不断到达，存在少量差距是正常的。
 
 STEP 12：生成会话密钥
 
