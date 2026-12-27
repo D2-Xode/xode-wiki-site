@@ -231,7 +231,23 @@ STEP 11：30 秒待ってからサービスが実行中か確認する
 journalctl -f -u xode-solochain
 ```
 
-次の手順に進む前に、ノードの同期が完了するまで待ってください。
+`Ctrl+C` でログの表示を終了します。サービスはそのまま動作します。ステップ 12 に進む前に、バリデーターのマシンで同期状況を確認してください。公開 RPC エンドポイントに問い合わせると、別のノードの状態が返されます。
+
+```bash
+curl -sS --max-time 10 -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"system_health","params":[]}' \
+  http://127.0.0.1:9944
+
+curl -sS --max-time 10 -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"system_syncState","params":[]}' \
+  http://127.0.0.1:9944
+```
+
+30 秒後に両方のコマンドをもう一度実行し、各応答の `result` を確認します。
+
+- `peers` が `0` のままなら、サービスのログで接続エラーを確認してください。孤立したノードでも `isSyncing: false` と表示されることがあります。
+- `isSyncing` が `true` の場合や、`currentBlock` が `highestBlock` より大幅に遅れている場合は、しばらく待って再度確認してください。差が縮まっていれば、同期が進んでいます。
+- ピアに接続しており、`isSyncing: false` で、`currentBlock` が `highestBlock` に近い値を保ちながら増えていることを確認してください。新しいブロックが届くため、多少の差は正常です。
 
 STEP 12：セッションキーの生成
 
