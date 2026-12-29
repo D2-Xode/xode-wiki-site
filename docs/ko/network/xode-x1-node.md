@@ -24,6 +24,26 @@ XODE X1을 사용하기 위해 직접 노드를 운영할 필요는 없습니다
 
 Polkadot-JS Apps에서 바로 열기: [solochain.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fsolochain.xode.net#/explorer) · [x1rpc.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fx1rpc.xode.net#/explorer) · [x1rpc2.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fx1rpc2.xode.net#/explorer)
 
+### 예비 RPC에서 과거 상태 조회하기
+
+인덱서가 100000번 블록부터 작업을 재개해야 한다고 가정해 보겠습니다. 예비 노드가 이 블록의 해시를 반환하더라도 당시 상태를 이미 삭제했다면 해당 시점의 런타임 버전을 조회하지 못할 수 있습니다.
+
+<a href="/x1-archive.mjs" download>x1-archive.mjs</a>를 저장하고 내용을 확인한 뒤 Node.js 18 이상에서 다음 읽기 전용 예제를 실행하세요. 인수는 예비 노드, 신뢰할 수 있는 기준 노드, 앱에 필요한 블록 높이(10진수) 순서입니다.
+
+```bash
+node x1-archive.mjs https://x1rpc2.xode.net https://x1rpc.xode.net 100000
+```
+
+스크립트는 제네시스 블록의 해시와 지정한 높이의 블록 해시를 대조합니다. 두 노드에서 같은 해시로 `state_getRuntimeVersion`을 호출해 `specName`, `specVersion`, `transactionVersion`을 비교합니다. 또한 10초 이상의 간격을 두고 두 번 측정해 양쪽 모두에서 확정된 블록 높이가 증가했는지 확인합니다. 높이가 다르면 더 낮은 높이에서 해시를 비교합니다.
+
+| 종료 코드 | 확인 사항 |
+| --- | --- |
+| 0 · `sample-matched` | 조회한 과거 데이터가 일치합니다. 예비 노드는 피어에 연결되어 있고 동기화 중이 아니라고 보고하며, 측정 당시 기준 노드의 확정 높이에 도달했습니다. |
+| 1 · `wait` | `reasons`를 확인하세요. 한쪽이라도 높이가 증가하지 않으면 잠시 후 다시 시도하거나 기준 노드를 바꾸세요. |
+| 2 · 오류 | 오류에 표시된 메서드와 엔드포인트를 확인하세요. 해시를 얻었지만 런타임 조회에 실패했다면 상태 보존 범위와 RPC 권한을 점검하세요. 네트워크나 해시가 다르면 전환 전에 원인을 조사하세요. |
+
+예제의 두 노드는 같은 사업자가 운영합니다. 결과는 조회한 데이터에만 해당합니다. 전환 전에 앱에서 실제로 사용하는 과거 데이터 조회도 테스트하세요.
+
 ## 호스트에서 XODE X1 노드 직접 실행하기
 
 최소 AWS 인스턴스 유형: t2.medium

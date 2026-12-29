@@ -24,6 +24,26 @@ You don't need your own node to use XODE X1. These public endpoints accept WebSo
 
 Open any of them in Polkadot-JS Apps: [solochain.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fsolochain.xode.net#/explorer) · [x1rpc.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fx1rpc.xode.net#/explorer) · [x1rpc2.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fx1rpc2.xode.net#/explorer).
 
+### Check a backup RPC for historical reads
+
+An indexer restarting at block 100000 needs more than a recent block height. The backup may know the block hash but no longer have the state needed to query the runtime at that hash.
+
+Save <a href="/x1-archive.mjs" download>x1-archive.mjs</a> and review it. With Node.js 18 or later, run this read-only example. Put the candidate first, a trusted reference second and the decimal height your application needs last.
+
+```bash
+node x1-archive.mjs https://x1rpc2.xode.net https://x1rpc.xode.net 100000
+```
+
+The script compares genesis hashes, then checks the historical block hash and calls `state_getRuntimeVersion` at that exact hash on both endpoints. It compares `specName`, `specVersion` and `transactionVersion`. Two samples at least ten seconds apart also check that finality advances on both endpoints. The latest finalized heights may differ, so each comparison uses the lower height.
+
+| Exit | Interpretation |
+| --- | --- |
+| 0 · `sample-matched` | The sampled history matched. The candidate has peers, reports no ongoing sync and reached the reference checkpoint. |
+| 1 · `wait` | Read `reasons`. If either endpoint stopped advancing, try again later or use another reference. |
+| 2 · error | Check the named method and endpoint. If a block hash is available but the runtime call fails, check state retention and RPC access. Investigate any network or hash mismatch before switching. |
+
+Both example endpoints have the same operator. A match covers only the sampled data. Test the historical queries your application actually uses before switching.
+
 ## Running a XODE X1 node directly in the host
 
 Minimum AWS Instance type: t2.medium

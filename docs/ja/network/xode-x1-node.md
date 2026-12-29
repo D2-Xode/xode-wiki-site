@@ -24,6 +24,26 @@ XODE X1 を利用するために自分でノードを運用する必要はあり
 
 Polkadot-JS Apps で開く: [solochain.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fsolochain.xode.net#/explorer) · [x1rpc.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fx1rpc.xode.net#/explorer) · [x1rpc2.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fx1rpc2.xode.net#/explorer)
 
+### 予備の RPC で過去の状態を取得できるか確認する
+
+インデクサーをブロック 100000 から再開する場合、予備のノードがそのハッシュを返せても、当時の状態がすでに削除されているとランタイムのバージョンを取得できないことがあります。
+
+<a href="/x1-archive.mjs" download>x1-archive.mjs</a> を保存し、内容を確認してから Node.js 18 以降で次の読み取り専用の例を実行します。引数は順に、予備のノード、信頼できる参照ノード、アプリで必要なブロック高（10 進数）です。
+
+```bash
+node x1-archive.mjs https://x1rpc2.xode.net https://x1rpc.xode.net 100000
+```
+
+スクリプトはジェネシスブロックのハッシュと指定した高さのブロックハッシュを照合します。次に同じハッシュで両方のノードの `state_getRuntimeVersion` を呼び出し、`specName`、`specVersion`、`transactionVersion` を比較します。さらに 10 秒以上の間隔を空けて 2 回測定し、両方で確定済みブロック高が増えているか確認します。高さに差がある場合は、低い方の高さでハッシュを比較します。
+
+| 終了コード | 確認事項 |
+| --- | --- |
+| 0 · `sample-matched` | 指定した過去のデータが一致しました。予備ノードはピアに接続し、同期中ではないと報告しており、参照ノードの測定時点の確定済みブロック高に達しています。 |
+| 1 · `wait` | `reasons` を確認します。どちらかの高さが増えていなければ、時間を置いて再実行するか参照ノードを変更します。 |
+| 2 · エラー | エラーに示されたメソッドと接続先を確認します。ハッシュを取得できてもランタイムの問い合わせに失敗する場合は、状態の保存範囲と RPC の権限を調べます。ネットワークやハッシュが一致しない場合は切り替える前に原因を調査します。 |
+
+この例の 2 つのノードは同じ事業者が運用しています。確認できるのは調べたデータに限られます。切り替え前に、アプリが実際に使う履歴クエリも試してください。
+
 ## ホスト上で XODE X1 ノードを直接実行する
 
 最小 AWS インスタンスタイプ：t2.medium

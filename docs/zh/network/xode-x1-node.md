@@ -24,6 +24,26 @@
 
 在 Polkadot-JS Apps 中打开：[solochain.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fsolochain.xode.net#/explorer) · [x1rpc.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fx1rpc.xode.net#/explorer) · [x1rpc2.xode.net](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Fx1rpc2.xode.net#/explorer)
 
+### 检查备用 RPC 能否查询历史状态
+
+假设索引器要从第 100000 个区块恢复。备用节点即使能返回该区块的哈希，也可能已清理当时的状态，无法查询对应的运行时版本。
+
+下载并检查 <a href="/x1-archive.mjs" download>x1-archive.mjs</a>，用 Node.js 18 或更高版本运行下面的只读示例。三个参数依次是备用节点、可信的参考节点和应用需要查询的十进制区块高度。
+
+```bash
+node x1-archive.mjs https://x1rpc2.xode.net https://x1rpc.xode.net 100000
+```
+
+脚本先核对创世区块哈希，再比较指定高度的区块哈希。它在两个节点上用同一个哈希调用 `state_getRuntimeVersion`，核对 `specName`、`specVersion` 和 `transactionVersion`。脚本还会间隔至少十秒采样两次，检查两端最终确认的高度是否都在增加。两端高度可能不同，每次取较低的高度比较哈希。
+
+| 退出码 | 如何判断 |
+| --- | --- |
+| 0 · `sample-matched` | 抽查的历史数据一致。备用节点有对等连接，自报已结束同步，且已达到参考节点采样时的最终确认高度。 |
+| 1 · `wait` | 查看 `reasons`。如果任一端的高度没有增加，稍后重试或更换参考节点。 |
+| 2 · 错误 | 查看报错中的方法和端点。若能取得哈希却查不到运行时，请检查历史状态保留范围和 RPC 权限。若网络或哈希不一致，先排查原因再切换。 |
+
+示例中的两个节点由同一家运营商提供。结果只涵盖抽查的数据。切换前还需测试应用实际使用的历史查询。
+
 ## 在主机上直接运行 XODE X1 节点
 
 最低 AWS 实例类型：t2.medium
